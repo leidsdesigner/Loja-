@@ -480,3 +480,11 @@ if(estado.dados.ts>0&&!localStorage.getItem('leidloja-mig-v6')){
   if(p.i==='p3'){for(var i=0;i<estado.dados.prods.length;i++){var q=estado.dados.prods[i];if(q.i==='p3'&&!q.f){var fid3=p.i+'-'+hashStr(p.f);estado.fotos[fid3]=p.f;estado.fotosPendentes[fid3]=1;q.f='foto:'+fid3;}}}
   else if(!tem[p.i]){var fidn=p.i+'-'+hashStr(p.f);estado.fotos[fidn]=p.f;estado.fotosPendentes[fidn]=1;estado.dados.prods.push({i:p.i,n:p.n,p:p.p,s:p.s,f:'foto:'+fidn});}
  });
+ salvaJSON(LS_DADOS,estado.dados);salvaJSON(LS_FOTOS,estado.fotos);
+ try{localStorage.setItem('leidloja-mig-v6','1');}catch(e){}
+}
+render();
+sincroniza();
+</script>
+</body>
+</html>
